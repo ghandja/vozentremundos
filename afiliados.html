@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Afiliados — Voz entre mundos (Vol. I)</title>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <style>
+    :root {
+      --bg-deep: #090410;
+      --bg-card: rgba(27, 15, 46, 0.78);
+      --gold-bright: #F4CF74;
+      --gold-mid: #D9A74A;
+      --text-ivory: #F8F2E8;
+      --text-soft: #DFD2C0;
+      --border-gold: rgba(217, 167, 74, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg-deep); color: var(--text-ivory); font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.56; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .top-bar { background: #1E0E32; border-bottom: 1px solid var(--border-gold); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.14em; color: var(--gold-bright); text-decoration: none; font-weight: 700; }
+    .back-link { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.1em; color: var(--text-soft); text-decoration: none; border: 1px solid var(--border-gold); padding: 6px 14px; border-radius: 999px; }
+    .hero { padding: 56px 0 44px; text-align: center; background: radial-gradient(circle at 50% 0%, rgba(118, 66, 175, 0.25) 0%, #090410 68%); border-bottom: 1px solid rgba(217, 167, 74, 0.18); }
+    .kicker { display: inline-block; font-family: 'Cinzel', serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-bright); border: 1px solid var(--border-gold); background: rgba(18, 9, 32, 0.78); padding: 7px 18px; border-radius: 999px; margin-bottom: 16px; }
+    h1, h2, h3 { font-family: 'Cinzel', serif; font-weight: 700; }
+    .hero h1 { font-size: clamp(26px, 4vw, 42px); line-height: 1.2; color: #FAF1DE; }
+    .hero p { max-width: 720px; margin: 14px auto 0; color: var(--text-soft); font-size: 20px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 12px; padding: 18px 14px; }
+    .stat-val { font-family: 'Cinzel', serif; font-size: 22px; font-weight: 700; color: var(--gold-bright); }
+    .stat-lbl { font-size: 16px; color: var(--text-soft); margin-top: 4px; }
+    .sec { padding: 60px 0; }
+    .sec-title { text-align: center; font-size: clamp(24px, 3vw, 32px); margin-bottom: 10px; color: #FAF1DE; }
+    .sec-sub { text-align: center; color: var(--text-soft); margin-bottom: 36px; }
+    .creatives-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .creatives-grid > * { min-width: 0; }
+    .cr-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .cr-img { border-radius: 8px; overflow: hidden; margin-bottom: 14px; aspect-ratio: 4/3; background: #0E0618; display: flex; align-items: center; justify-content: center; }
+    .cr-img img { width: 100%; height: 100%; object-fit: cover; }
+    .cr-name { font-family: 'Cinzel', serif; font-size: 15px; color: var(--gold-bright); margin-bottom: 6px; }
+    .cr-desc { font-size: 16.5px; color: var(--text-soft); margin-bottom: 14px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: #1A0D05; background: linear-gradient(135deg, #F9DF92 0%, #DA9F3C 100%); padding: 12px 18px; border-radius: 999px; border: 0; cursor: pointer; }
+    .btn-outline { background: transparent; color: var(--gold-bright); border: 1px solid var(--border-gold); }
+    .scripts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .scripts-grid > * { min-width: 0; }
+    .sc-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .sc-tag { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.16em; color: var(--gold-bright); text-transform: uppercase; margin-bottom: 6px; }
+    .sc-card h3 { font-size: 18px; margin-bottom: 10px; }
+    .sc-body { background: rgba(9, 4, 16, 0.65); border: 1px solid rgba(217, 167, 74, 0.22); border-radius: 10px; padding: 14px 16px; font-size: 17px; color: var(--text-soft); white-space: pre-line; margin-bottom: 14px; }
+    footer { background: #06030B; border-top: 1px solid rgba(217, 167, 74, 0.2); padding: 28px 20px; text-align: center; font-size: 15px; color: #9B8B7A; }
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .creatives-grid, .scripts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-bar">
+    <a class="brand" href="./index.html">VOZ ENTRE MUNDOS &bull; VOL. I</a>
+    <a class="back-link" href="./index.html">Ver Página de Vendas</a>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="kicker">Material Oficial para Parceiros e Afiliados</div>
+      <h1>Divulgue e Lucre 50% a 60% Por Venda</h1>
+      <p>Tudo pronto para você baixar e postar hoje no TikTok, Instagram Reels, Stories, WhatsApp e Anúncios com copy 100% blindada contra bloqueios.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-val">50% &ndash; 60%</div><div class="stat-lbl">Comissão por venda</div></div>
+        <div class="stat"><div class="stat-val">R$ 29,90</div><div class="stat-lbl">Preço de impulso + Order Bumps</div></div>
+        <div class="stat"><div class="stat-val">48 Páginas</div><div class="stat-lbl">Edição ilustrada premium</div></div>
+        <div class="stat"><div class="stat-val">Anti-Bloqueio</div><div class="stat-lbl">Copy aprovada para Ads</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="container">
+      <h2 class="sec-title">Criativos &amp; Mockups para Baixar</h2>
+      <p class="sec-sub">Clique para baixar em alta resolução e usar nos seus vídeos, Stories, carrosséis e anúncios.</p>
+      <div class="creatives-grid">
+        <div class="cr-card">
+          <div>
+            <div class="cr-img"><img src="./assets/afiliados/criativo_stories_9x16.jpg" alt="Criativo Stories 9:16"></div>
+            <div class="cr-name">Criativo Stories / Reels (9:16)</div>
+            <p class="cr-desc">Pronto para colocar seu Sticker de Link de Afiliado no rodapé.</p>
+          </div>
+          <a class="btn" href="./assets/afiliados/criativo_stories_9x16.jpg" download="criativo_stories_9x16.jpg">Baixar Criativo 9:16</a>
+        </div>
+        <div class="cr-card">
+          <div>
+            <div class="cr-img"><img src="./assets/afiliados/criativo_feed_4x5.jpg" alt="Criativo Feed 4:5"></div>
+            <div class="cr-name">Criativo Feed &amp; Anúncios (4:5)</div>
+            <p class="cr-desc">Mostra capa 3D + página interna real (Oração dos Sete Nós).</p>
+          </div>
+          <a class="btn" href="./assets/afiliados/criativo_feed_4x5.jpg" download="criativo_feed_4x5.jpg">Baixar Criativo 4:5</a>
+        </div>
+        <div class="cr-card">
+          <div>
+            <div class="cr-img"><img src="./assets/img/mockup_hero.jpg" alt="Mockup 3D Capa"></div>
+            <div class="cr-name">Mockup 3D Luxury (1200&times;900)</div>
+            <p class="cr-desc">Ideal para capa de Reels, capas de vídeo e páginas de bônus.</p>
+          </div>
+          <a class="btn" href="./assets/img/mockup_hero.jpg" download="mockup_3d_hero.jpg">Baixar Mockup 3D</a>
+        </div>
+        <div class="cr-card">
+          <div>
+            <div class="cr-img"><img src="./assets/img/mockup_spread.jpg" alt="Miolo Aberto"></div>
+            <div class="cr-name">Livro Aberto (Sumário + Ritual)</div>
+            <p class="cr-desc">Gera confiança instantânea mostrando a diagramação real.</p>
+          </div>
+          <a class="btn" href="./assets/img/mockup_spread.jpg" download="mockup_spread_preview.jpg">Baixar Miolo Aberto</a>
+        </div>
+        <div class="cr-card">
+          <div>
+            <div class="cr-img"><img src="./assets/afiliados/mockup_kiwify_square.jpg" alt="Capa Quadrada"></div>
+            <div class="cr-name">Capa Quadrada (1000&times;1000)</div>
+            <p class="cr-desc">Para posts quadrados, Pinterest e prévias no WhatsApp.</p>
+          </div>
+          <a class="btn" href="./assets/afiliados/mockup_kiwify_square.jpg" download="mockup_kiwify_square.jpg">Baixar Capa 1:1</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top: 10px;">
+    <div class="container">
+      <h2 class="sec-title">Roteiros &amp; Copys Prontas (1 Clique para Copiar)</h2>
+      <p class="sec-sub">Lembre-se de trocar <strong>[SEU LINK DE AFILIADO]</strong> pelo seu link oficial da Hotmart/Kiwify.</p>
+      <div class="scripts-grid">
+        <div class="sc-card">
+          <div>
+            <div class="sc-tag">Reels / TikTok &bull; Alta Retenção</div>
+            <h3>Roteiro 1: A Simpatia do Silêncio (Pág. 46)</h3>
+            <div class="sc-body" id="copy-1">GANCHO (0-3s): "Existe uma simpatia gratuita de 7 dias que mexe mais com quem se afastou do que qualquer mensagem desesperada."
+
+CORPO: "Ela se chama Simpatia do Silêncio Consciente. Durante 7 dias você cumpre 3 regras: não cobra, não persegue e não se explica. Energeticamente, o silêncio consciente cria espaço de falta e reposiciona a sua energia."
+
+CTA: "Essa prática está na página 46 do Volume I de Voz entre mundos. O acesso ao guia completo com 23 rituais está no meu link da bio (ou comente LUZ)."</div>
+          </div>
+          <button class="btn btn-outline" type="button" onclick="copyBox('copy-1', this)">Copiar Roteiro 1</button>
+        </div>
+
+        <div class="sc-card">
+          <div>
+            <div class="sc-tag">Reels / TikTok &bull; Curiosidade</div>
+            <h3>Roteiro 2: O Erro da Lua Minguante (Pág. 6)</h3>
+            <div class="sc-body" id="copy-2">GANCHO (0-3s): "Se você já fez simpatia de amor e sentiu a pessoa se afastar mais, pode ter errado a fase da Lua."
+
+CORPO: "Na magia amorosa, a Lua Minguante serve para limpeza e encerramento — nunca para atração. Para aproximação e adoçamento, use a Lua Crescente. Para magnetismo intenso, Lua Cheia."
+
+CTA: "No e-book Traga Seu Amor de Volta você tem as fases da Lua, materiais exatos e 23 práticas passo a passo. Link na bio!"</div>
+          </div>
+          <button class="btn btn-outline" type="button" onclick="copyBox('copy-2', this)">Copiar Roteiro 2</button>
+        </div>
+
+        <div class="sc-card">
+          <div>
+            <div class="sc-tag">Anúncio Feed / Legenda &bull; Anti-Bloqueio</div>
+            <h3>Copy 3: Cansada de Receitas Soltas?</h3>
+            <div class="sc-body" id="copy-3">Cansada de testar simpatias soltas da internet que não explicam a fase da Lua, pulam quantidades e não ensinam o descarte?
+
+O guia Traga Seu Amor de Volta — Rituais e Simpatias (Vol. I) reúne 48 páginas ilustradas com 23 práticas passo a passo — do encantamento pessoal em casa aos rituais tradicionais, sempre com segurança, ética e respeito ao sagrado.
+
+Acesse agora por R$ 29,90 (entrega imediata no Pix e 7 dias de garantia): [SEU LINK DE AFILIADO]</div>
+          </div>
+          <button class="btn btn-outline" type="button" onclick="copyBox('copy-3', this)">Copiar Copy de Anúncio</button>
+        </div>
+
+        <div class="sc-card">
+          <div>
+            <div class="sc-tag">WhatsApp / Direct &bull; Fechamento</div>
+            <h3>Script 4: Resposta Rápida para Interessados</h3>
+            <div class="sc-body" id="copy-4">Que bom que você se interessou! ✨ Esse guia foi organizado justamente para quem não quer depender de receitas incompletas.
+
+Ele tem 48 páginas ilustradas com sumário clicável para ler no celular, ensina preparação, segurança, fases da Lua e traz 23 rituais e simpatias completas com materiais exatos e orações.
+
+Custa apenas R$ 29,90 (libera na hora no Pix e tem 7 dias de garantia). Segue o seu link oficial para baixar agora: [SEU LINK DE AFILIADO]</div>
+          </div>
+          <button class="btn btn-outline" type="button" onclick="copyBox('copy-4', this)">Copiar Script de Direct/WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Lene Figueira &bull; Voz entre mundos — Volume I &bull; Central de Afiliados
+  </footer>
+
+  <script>
+    function copyBox(id, btn) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copiado com sucesso!";
+        setTimeout(() => { btn.textContent = old; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
